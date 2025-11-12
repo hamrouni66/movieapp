@@ -1,0 +1,14 @@
+/* Styles pour le composant FilterByTitle */
+.filter-by-title {
+  margin: 0.5rem 1.25rem; /* conserve l'espacement existant (mx-5) */
+  display: flex;
+  justify-content: center; /* centre horizontalement l'input */
+  align-items: center; /* aligne verticalement si besoin */
+}
+
+.filter-by-title .form-control {
+  max-width: 480px;
+  width: 100%;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+}

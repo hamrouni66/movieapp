@@ -1,0 +1,25 @@
+/* Styles pour MovieCard */
+.movie-card-wrapper {
+  margin: 10px;
+  position: relative; /* pour le bouton positionné en bas */
+}
+
+.movie-card {
+  width: 18rem;
+  max-height: 800px;
+}
+
+.movie-card .card-img-top {
+  object-fit: cover;
+  height: 250px;
+}
+
+.movie-card .card-body {
+  padding-bottom: 3rem; /* espace pour le bouton absolu */
+}
+
+.movie-card .action-btn {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+}

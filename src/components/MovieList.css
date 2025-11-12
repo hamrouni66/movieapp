@@ -1,0 +1,7 @@
+/* Styles pour MovieList */
+.movie-list-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin: 3%;
+}
