@@ -1,4 +1,5 @@
 import { Button, Card } from "react-bootstrap"
+import Rating from "./Rating";
 import './MovieCard.css'
 
 /*
@@ -30,7 +31,7 @@ const MovieCard = ({movie}) => {
           <Card.Text>
             {movie.rate} /5
           </Card.Text>
-
+            <Rating rate={movie.rate} isRating={true} />
           {/* Bouton d'action (placeholder) */}
           <Button className="action-btn" variant="primary">Go somewhere</Button>
         </Card.Body>
