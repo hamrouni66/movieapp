@@ -1,3 +1,5 @@
+// Liste statique de films utilisée par l'application (données simulées)
+// Chaque objet film contient : id, title, rate, description, posterUrl, trailer
 export const moviesData = [
   {
     id: 1,
@@ -120,3 +122,4 @@ export const moviesData = [
     trailer: "https://www.youtube.com/embed/SEUXfv87Wpk",
   },
 ];
+export default moviesData

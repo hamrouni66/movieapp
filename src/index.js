@@ -1,12 +1,23 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import Home from './Home';
+import { BrowserRouter } from 'react-router-dom';
+import MoviesProvider from './components/context/MoviesContext';
+
+// Point d'entrée de l'application React
+// - BrowserRouter: active le routage côté client
+// - MoviesProvider: contexte global pour partager la liste de films
+// - Home: composant racine qui contient les Routes
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <BrowserRouter>
+    <MoviesProvider>
+     <Home />
+    </MoviesProvider>
+    </BrowserRouter> 
   </React.StrictMode>
 );
 

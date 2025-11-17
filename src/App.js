@@ -1,10 +1,11 @@
 import MovieList from './components/MovieList';
 import './App.css';
-import {moviesData} from './moviesData';
+// import {moviesData} from './moviesData';
 import { useState } from 'react';
 import AddMovie from './components/addmovie/AddMovie';
 import FilterByTitle from './components/FilterByTitle';
 import Rating from './components/Rating';
+import { useMovies } from './components/context/MoviesContext';
 /*
   App (composant racine)
   - Charge les données initiales depuis `moviesData` et les met dans l'état local `movies`.
@@ -18,7 +19,8 @@ import Rating from './components/Rating';
 */
 function App() {
   // État principal: liste des films (initialisée depuis moviesData)
-  const [movies, setmovies] = useState(moviesData);
+  //const [movies, setmovies] = useState(moviesData);
+  const {movies, setmovies} = useMovies();
 
   // État pour la chaîne de recherche (filtrage des titres)
   const [searchTitle, setsearchTitle] = useState("");

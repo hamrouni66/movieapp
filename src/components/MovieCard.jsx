@@ -1,4 +1,5 @@
 import { Button, Card } from "react-bootstrap"
+import { Link } from 'react-router-dom';
 import Rating from "./Rating";
 import './MovieCard.css'
 
@@ -32,8 +33,16 @@ const MovieCard = ({movie}) => {
             {movie.rate} /5
           </Card.Text>
             <Rating rate={movie.rate} isRating={true} />
-          {/* Bouton d'action (placeholder) */}
-          <Button className="action-btn" variant="primary">Go somewhere</Button>
+            {/* Boutons d'action: trailer + placeholder */}
+            <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
+              {/* Lien vers la page Trailer pour lire la bande-annonce */}
+              <Link to={`/trailer/${movie.id}`}>
+                <Button className="action-btn" variant="secondary">Regarder la bande annonce</Button>
+              </Link>
+              <Link to={`/movie/${movie.id}`}>
+                <Button className="action-btn" variant="primary">Description</Button>
+              </Link>
+            </div>
         </Card.Body>
       </Card>
     </div>

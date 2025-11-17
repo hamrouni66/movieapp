@@ -25,7 +25,7 @@ const AddMovie = ({movieadd}) => {
   const [description, setDescription] = useState("");
   const [posterURL, setPosterURL] = useState("");
   const [rate, setRate] = useState("");
-
+  const [trailer, setTrailer] = useState("");
   /*
     handleSubmit
     - Empêche le rechargement de la page (preventDefault)
@@ -35,12 +35,13 @@ const AddMovie = ({movieadd}) => {
   */
   const handleSubmit = (e) => {
     e.preventDefault();
-    movieadd({Id:Date.now(),title,description,rate ,posterUrl:posterURL});
+    movieadd({id:Date.now(),title,description,rate ,posterUrl:posterURL,trailer});
     setTitle("");
     setDescription("");
     setRate("");
     setPosterURL("");
     handleClose();
+    setTrailer("");
   }
     
   return (
@@ -101,6 +102,16 @@ const AddMovie = ({movieadd}) => {
           onChange={(e) => setPosterURL(e.target.value)}
         />
       </Form.Group>
+      {/* //trailer */}
+       <Form.Group className="mb-3" >
+        <Form.Label>trailer URL</Form.Label>
+        <Form.Control
+          type="url"
+          placeholder="Enter movie trailer URL"
+          value={trailer}
+          onChange={(e) => setTrailer(e.target.value)}
+        />
+      </Form.Group>
 
         </Modal.Body>
         <Modal.Footer>
@@ -116,7 +127,7 @@ const AddMovie = ({movieadd}) => {
             variant="primary"
             type="submit"
             onClick={handleClose}
-            disabled={!title.trim() || !description.trim() || !posterURL.trim()   || !rate.trim()}
+            disabled={!title.trim() || !description.trim() || !posterURL.trim()   || !rate.trim() || !trailer.trim()}
           >
             Save Changes
           </Button>
